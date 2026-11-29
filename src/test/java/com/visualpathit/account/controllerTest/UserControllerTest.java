@@ -28,7 +28,7 @@ import com.visualpathit.account.setup.StandaloneMvcTestViewResolver;
 
 public class UserControllerTest {
 
-    private static final String TEST_PASSWORD = "password";
+    private static final String PASSWORD = "password";
 
     @Mock
     private UserService controllerSer;
@@ -86,18 +86,18 @@ public class UserControllerTest {
                 .andExpect(forwardedUrl("welcome"));
     }
 
-    @Test
-    public void welcomeAfterDirectLoginTestHappyFlow() throws Exception {
+   @Test
+public void welcomeAfterDirectLoginTestHappyFlow() throws Exception {
 
-        when(securityService.autologin("testuser", TEST_PASSWORD))
-                .thenReturn(true);
+    when(securityService.autologin("testuser", PASSWORD))
+            .thenReturn(true);
 
-        mockMvc.perform(post("/login")
-                .param("username", "testuser")
-                .param("password", TEST_PASSWORD))
-                .andExpect(status().is3xxRedirection())
-                .andExpect(redirectedUrl("/welcome"));
-    }
+    mockMvc.perform(post("/login")
+            .param("username", "testuser")
+            .param(PASSWORD, PASSWORD))
+            .andExpect(status().is3xxRedirection())
+            .andExpect(redirectedUrl("/welcome"));
+}
 
     @Test
     public void indexTestHappyFlow() throws Exception {
